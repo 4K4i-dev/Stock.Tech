@@ -63,6 +63,8 @@ function salvarBanco(dados) {
 let todasAsNotas = [];
 let idEdicao = null;
 let meuGrafico = null;
+let ordenacaoColuna = "data"; // Coluna ativa para ordenação
+let ordenacaoDirecao = "desc"; // Direção da ordenação (desc = mais recente primeiro por padrão)
 
 // Função auxiliar/atalho para seleção de elementos pelo ID
 const $ = id => document.getElementById(id);
@@ -76,6 +78,7 @@ window.onload = () => {
     iniciarBancoDeDados();
     aplicarConfiguracoesIniciais();
     carregarCategorias();
+    configurarOrdenacao(); // Configura cliques nos cabeçalhos da tabela
     buscarNotasBancoLocal();
     carregarDashboard(); // Inicializa todos os componentes do Dashboard
 };
@@ -268,6 +271,7 @@ document.querySelectorAll('.btn-urgency').forEach(btn => {
 function buscarNotasBancoLocal() {
     todasAsNotas = lerBanco().notas || [];
     aplicarFiltrosERenderizar(); 
+    atualizarCabecalhosOrdenacao();
 }
 
 /**
@@ -285,6 +289,37 @@ function aplicarFiltrosERenderizar() {
         (n.titulo.toLowerCase().includes(busca) || n.categoria.toLowerCase().includes(busca)) &&
         (urgencia === "" || n.urgencia === urgencia)
     );
+
+    // Ordena as notas de acordo com a coluna e direção selecionadas
+    filtradas.sort((a, b) => {
+        let valA = "";
+        let valB = "";
+
+        if (ordenacaoColuna === "data") {
+            valA = new Date(a.criadoEm);
+            valB = new Date(b.criadoEm);
+        } else if (ordenacaoColuna === "titulo") {
+            valA = a.titulo.toLowerCase();
+            valB = b.titulo.toLowerCase();
+        } else if (ordenacaoColuna === "categoria") {
+            valA = a.categoria.toLowerCase();
+            valB = b.categoria.toLowerCase();
+        } else if (ordenacaoColuna === "status") {
+            valA = a.status.toLowerCase();
+            valB = b.status.toLowerCase();
+        } else if (ordenacaoColuna === "urgencia") {
+            valA = a.urgencia.toLowerCase();
+            valB = b.urgencia.toLowerCase();
+        }
+
+        if (valA < valB) {
+            return ordenacaoDirecao === "asc" ? -1 : 1;
+        }
+        if (valA > valB) {
+            return ordenacaoDirecao === "asc" ? 1 : -1;
+        }
+        return 0;
+    });
 
     tbody.innerHTML = ""; // Limpa a tabela antes de desenhar
 
@@ -321,6 +356,67 @@ function aplicarFiltrosERenderizar() {
                 </td>
             </tr>
         `;
+    });
+}
+
+/**
+ * Configura os ouvintes de clique nos cabeçalhos ordenáveis da tabela.
+ */
+function configurarOrdenacao() {
+    document.querySelectorAll("th.sortable").forEach(th => {
+        th.addEventListener("click", () => {
+            const col = th.getAttribute("data-sort");
+            if (ordenacaoColuna === col) {
+                ordenacaoDirecao = (ordenacaoDirecao === "asc" ? "desc" : "asc");
+            } else {
+                ordenacaoColuna = col;
+                // A data por padrão ordena do mais recente para o mais antigo (desc)
+                // O texto por padrão ordena de A-Z (asc)
+                ordenacaoDirecao = (col === "data" ? "desc" : "asc");
+            }
+            aplicarFiltrosERenderizar();
+            atualizarCabecalhosOrdenacao();
+        });
+    });
+}
+
+/**
+ * Atualiza visualmente as classes e ícones dos cabeçalhos da tabela.
+ */
+function atualizarCabecalhosOrdenacao() {
+    document.querySelectorAll("th.sortable").forEach(th => {
+        const col = th.getAttribute("data-sort");
+        const icon = th.querySelector(".sort-icon");
+        
+        if (col === ordenacaoColuna) {
+            th.classList.add("active-sort");
+            
+            let pointingDown = true;
+            if (col === "data") {
+                pointingDown = (ordenacaoDirecao === "desc");
+            } else {
+                pointingDown = (ordenacaoDirecao === "asc");
+            }
+            
+            if (pointingDown) {
+                th.classList.remove("pointing-up");
+                th.classList.add("pointing-down");
+                if (icon) {
+                    icon.className = "fa-solid fa-chevron-down sort-icon";
+                }
+            } else {
+                th.classList.remove("pointing-down");
+                th.classList.add("pointing-up");
+                if (icon) {
+                    icon.className = "fa-solid fa-chevron-up sort-icon";
+                }
+            }
+        } else {
+            th.classList.remove("active-sort", "pointing-down", "pointing-up");
+            if (icon) {
+                icon.className = "fa-solid fa-chevron-down sort-icon";
+            }
+        }
     });
 }
 

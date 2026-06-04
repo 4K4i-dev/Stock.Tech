@@ -237,6 +237,34 @@ th {
     font-weight: 600;
 }
 
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+th.sortable:hover {
+    background-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+th.sortable .sort-icon {
+    font-size: 10px;
+    margin-left: 6px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.4;
+    display: inline-block;
+}
+
+th.sortable.active-sort {
+    color: var(--text-dark);
+}
+
+th.sortable.active-sort .sort-icon {
+    opacity: 1;
+    color: var(--green-main);
+}
+
 td {
     padding: 15px 20px;
     border-top: 1px solid var(--border-color);
