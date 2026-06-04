@@ -215,15 +215,11 @@
 }
 
 .toolbar-filter {
-    border-radius: var(--r-md);
-    border: 1px solid var(--border-color);
+    width: auto;
 }
 
 .toolbar-search {
-    width: 100%;
     padding-left: 35px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--border-color);
 }
 
 table {
@@ -308,4 +304,75 @@ tr:hover .urgency-text[data-urgency="Baixa"] {
 .btn-row:hover {
     background-color: var(--bg-color);
     color: var(--text-dark);
+}
+
+/* ==========================================================================
+   TABELAS E SCROLL RESPONSIVO
+   ========================================================================== */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DO PAINEL E GRIDS (MOBILE / TABLET)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .header-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .header-actions select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .btn-nova {
+        padding: 10px 15px;
+        width: 100%;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .chart-container canvas {
+        max-height: 200px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toolbar-filter {
+        width: 100%;
+    }
 }

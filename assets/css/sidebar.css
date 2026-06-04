@@ -1,15 +1,18 @@
-/* MENU LATERAL */
+/* ==========================================================================
+   MENU LATERAL (SIDEBAR)
+   ========================================================================== */
+
 .sidebar {
     width: 70px;
     height: 100vh;
-    background-color: var(--green-main);
-    color: white;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
     display: flex;
     flex-direction: column;
     position: fixed;
     top: 0;
     left: 0;
-    transition: width 0.3s ease;
+    transition: width 0.3s ease, left 0.3s ease;
     z-index: 1000;
 }
 
@@ -22,7 +25,7 @@
     padding: 0 20px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--green-hover);
+    border-bottom: 1px solid var(--sidebar-border);
     height: 80px;
 }
 
@@ -30,7 +33,7 @@
     font-size: 24px;
     min-width: 30px;
     text-align: center;
-    color: var(--green-light);
+    color: var(--sidebar-logo-span);
 }
 
 .logo-text {
@@ -46,7 +49,7 @@
 }
 
 .logo span {
-    color: var(--green-light);
+    color: var(--sidebar-logo-span);
 }
 
 .menu-container {
@@ -64,7 +67,7 @@
 .titulo-categoria {
     padding: 0 25px;
     font-size: 11px;
-    color: #a5d6a7;
+    color: var(--sidebar-category);
     text-transform: uppercase;
     font-weight: 600;
     margin-bottom: 5px;
@@ -87,7 +90,7 @@
     align-items: center;
     padding: 12px 23px;
     text-decoration: none;
-    color: white;
+    color: var(--sidebar-text);
     font-size: 14px;
     transition: 0.3s;
     white-space: nowrap;
@@ -97,7 +100,7 @@
     min-width: 24px;
     font-size: 18px;
     margin-right: 8px;
-    color: var(--green-light);
+    color: var(--sidebar-icon);
     text-align: center;
 }
 
@@ -112,19 +115,19 @@
 
 .categoria ul li a:hover,
 .categoria ul li a.active {
-    background-color: var(--green-hover);
-    border-left: 4px solid var(--green-light);
+    background-color: var(--sidebar-hover);
+    border-left: 4px solid var(--sidebar-active-border);
     padding-left: 19px;
 }
 
 .sidebar-footer {
     padding: 10px 0;
-    border-top: 1px solid var(--green-hover);
+    border-top: 1px solid var(--sidebar-border);
 }
 
 .btn-sair {
     text-decoration: none;
-    color: white;
+    color: var(--sidebar-text);
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -153,6 +156,56 @@
 }
 
 .btn-sair:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffcdd2;
+    background-color: var(--sidebar-hover);
+    color: var(--sidebar-logout-hover);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE E TOGGLE (MOBILE / TABLET)
+   ========================================================================== */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px;
+        width: 250px;
+    }
+
+    .sidebar.open {
+        left: 0;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Força exibição dos textos internos quando o menu for aberto no mobile */
+    .sidebar.open .logo-text,
+    .sidebar.open .titulo-categoria,
+    .sidebar.open .categoria ul li a span {
+        opacity: 1;
+        display: inline;
+    }
+
+    .sidebar.open .btn-sair span {
+        display: inline;
+        opacity: 1;
+    }
+
+    .btn-sair {
+        justify-content: flex-start;
+        padding-left: 23px;
+    }
 }

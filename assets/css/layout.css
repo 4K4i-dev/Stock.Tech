@@ -1,4 +1,7 @@
-/* ESTRUTURA E CABEÇALHO */
+/* ==========================================================================
+   ESTRUTURA E CABEÇALHO (LAYOUT)
+   ========================================================================== */
+
 .main-wrapper {
     margin-left: 70px;
     flex: 1;
@@ -33,4 +36,38 @@
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DO LAYOUT (MOBILE / TABLET)
+   ========================================================================== */
+
+#btn-toggle-sidebar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .topbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar-title {
+        font-size: 18px;
+    }
+
+    #btn-toggle-sidebar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 }

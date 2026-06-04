@@ -4,15 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard · Stock.tech</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Fontes e Ícones Externos -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Estilos da Aplicação -->
   <link rel="stylesheet" href="assets/css/style.css" />
+  
+  <!-- Bibliotecas Externas -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
+  <!-- Overlay para Responsividade do Menu Lateral -->
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
+  <!-- Menu Lateral de Navegação (Sidebar) -->
   <nav class="sidebar" id="sidebar">
     <div class="logo">
       <i class="fa-solid fa-box-archive"></i>
@@ -56,16 +64,23 @@
     </div>
   </nav>
 
+  <!-- Conteúdo Principal do Sistema (Wrapper) -->
   <div class="main-wrapper" id="main-wrapper">
     
+    <!-- Barra Superior (Topbar) -->
     <header class="topbar">
       <div class="topbar-left">
+        <button class="icon-btn" id="btn-toggle-sidebar" title="Abrir Menu" style="margin-right: 15px;">
+          <i class="fa-solid fa-bars"></i>
+        </button>
         <h2 class="topbar-title">Dashboard</h2>
       </div>
       
       <div class="topbar-right">
         <div class="nav-item">
-          <button class="icon-btn" id="btn-config"><i class="fa-solid fa-gear"></i></button>
+          <button class="icon-btn" id="btn-config" title="Configurações">
+            <i class="fa-solid fa-gear"></i>
+          </button>
         </div>
 
         <div class="nav-item has-dropdown user-chip-wrap">
@@ -86,11 +101,14 @@
       </div>
     </header>
 
+    <!-- Modal de Configurações Gerais -->
     <div class="modal-overlay" id="modal-config">
       <div class="modal-box modal-lg">
         <div class="modal-head">
           <h3>Configurações</h3>
-          <button class="modal-close" onclick="document.getElementById('modal-config').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+          <button class="modal-close" onclick="document.getElementById('modal-config').classList.remove('open')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
         
         <div class="config-layout">
@@ -100,24 +118,26 @@
           </div>
           
           <div class="config-content">
+            <!-- Aba: Perfil -->
             <div id="tab-perfil" class="config-pane active">
               <h4>Informações Pessoais</h4>
               <p class="text-muted mb-15">Atualize seus dados de contato.</p>
               
               <div class="form-group">
                 <label class="form-label">Nome Completo</label>
-                <input type="text" class="form-control" id="cfg-nome" value="Administrador Geral">
+                <input type="text" class="form-control" id="cfg-nome" value="Administrador Geral" />
               </div>
               <div class="form-group">
                 <label class="form-label">E-mail</label>
-                <input type="email" class="form-control" id="cfg-email" value="admin@stocktech.com">
+                <input type="email" class="form-control" id="cfg-email" value="admin@stocktech.com" />
               </div>
               <div class="form-group">
                 <label class="form-label">Cargo</label>
-                <input type="text" class="form-control" id="cfg-cargo" value="Gerente de Operações">
+                <input type="text" class="form-control" id="cfg-cargo" value="Gerente de Operações" />
               </div>
             </div>
 
+            <!-- Aba: Aparência -->
             <div id="tab-aparencia" class="config-pane" style="display: none;">
               <h4>Aparência do Sistema</h4>
               <p class="text-muted mb-15">Personalize o tema da plataforma.</p>
@@ -140,7 +160,7 @@
       </div>
     </div>
 
-
+    <!-- Área de Conteúdo da Página -->
     <main class="page-content">
       <div class="page-header">
         <div>
@@ -159,13 +179,10 @@
           <button class="btn-ghost" id="btn-atualizar" title="Recarregar Dados">
             <i class="fa-solid fa-rotate-right"></i>
           </button>
-          
-          <button class="btn-primary btn-nova" id="btn-nova-nota">
-             Nova Nota <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>
-          </button>
         </div>
       </div>
 
+      <!-- Grid de Cartões de Métricas (KPIs) -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-icon icon-blue"><i class="fa-solid fa-box"></i></div>
@@ -197,7 +214,9 @@
         </div>
       </div>
 
+      <!-- Grid com o Gráfico e Lista de Produtos -->
       <div class="dashboard-grid">
+        <!-- Painel: Gráfico -->
         <div class="card-painel chart-container">
           <div class="card-header">
             <h3>Movimentações de Estoque</h3>
@@ -206,6 +225,7 @@
             <canvas id="graficoMovimentacoes"></canvas>
           </div>
         </div>
+        <!-- Painel: Top Produtos -->
         <div class="card-painel">
           <div class="card-header">
             <h3>Top Produtos</h3>
@@ -216,22 +236,28 @@
         </div>
       </div>
 
+      <!-- Seção de Notas e Lembretes Operacionais -->
       <div class="notes-section mt-30">
         <div class="notes-header">
           <h3>Notas e Lembretes Operacionais</h3>
           <div class="toolbar mt-10">
             <div class="search-wrap">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" class="toolbar-search" id="input-busca" placeholder="Buscar notas..." autocomplete="off" />
+              <input type="text" class="form-control toolbar-search" id="input-busca" placeholder="Buscar notas..." autocomplete="off" />
             </div>
-            <select class="toolbar-filter" id="filter-urgencia" style="cursor: pointer;">
+            <select class="form-control toolbar-filter" id="filter-urgencia" style="cursor: pointer;">
               <option value="">Urgência (Todas)</option>
               <option value="Alta">Alta</option>
               <option value="Media">Média</option>
               <option value="Baixa">Baixa</option>
             </select>
+            <button class="btn-primary btn-nova" id="btn-nova-nota">
+              Nova Nota <i class="fa-solid fa-plus" style="margin-left: 5px;"></i>
+            </button>
           </div>
         </div>
+        
+        <!-- Tabela de Notas -->
         <div class="table-wrap">
           <table>
             <thead>
@@ -241,7 +267,7 @@
                 <th>Urgência</th>
                 <th>Status</th>
                 <th>Data</th>
-                <th style="text-align:center">Ações</th>
+                <th style="text-align: center;">Ações</th>
               </tr>
             </thead>
             <tbody id="notas-tbody"></tbody>
@@ -251,6 +277,7 @@
     </main>
   </div>
 
+  <!-- Modal de Criação / Edição de Notas -->
   <div class="modal-overlay" id="modal-nota">
     <div class="modal-box">
       <div class="modal-head">
@@ -264,6 +291,7 @@
             <label class="form-label">Título</label>
             <input type="text" class="form-control" id="f-titulo" required />
           </div>
+          
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Categoria</label>
@@ -280,6 +308,7 @@
               </select>
             </div>
           </div>
+          
           <div class="form-group">
             <label class="form-label">Nível de Urgência</label>
             <div class="urgency-buttons">
@@ -287,12 +316,14 @@
               <button type="button" class="btn-urgency" data-val="Media">Média</button>
               <button type="button" class="btn-urgency active" data-val="Baixa">Baixa</button>
             </div>
-            <input type="hidden" id="f-urgencia" value="Baixa">
+            <input type="hidden" id="f-urgencia" value="Baixa" />
           </div>
+          
           <div class="form-group">
             <label class="form-label">Descrição</label>
             <textarea class="form-control" id="f-descricao" required></textarea>
           </div>
+          
           <div class="modal-foot">
             <button type="button" class="btn-ghost" id="btn-cancelar">Cancelar</button>
             <button type="submit" class="btn-primary" id="btn-salvar">Salvar Nota</button>
@@ -302,7 +333,10 @@
     </div>
   </div>
 
+  <!-- Container de Toasts -->
   <div class="toast-container" id="toast-container"></div>
+  
+  <!-- Lógica JavaScript principal -->
   <script src="assets/js/script.js"></script>
 </body>
 </html>

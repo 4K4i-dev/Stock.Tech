@@ -362,3 +362,56 @@
          transform: translateX(0);
      }
  }
+
+ /* ==========================================================================
+    RESPONSIVIDADE DOS COMPONENTES (MOBILE / TABLET)
+    ========================================================================== */
+
+ @media (max-width: 768px) {
+     .modal-box {
+         width: 95%;
+         max-width: 95%;
+         margin: 10px;
+         padding: 20px 15px;
+     }
+
+     .modal-lg {
+         padding: 0;
+     }
+
+     .config-layout {
+         flex-direction: column;
+         min-height: auto;
+     }
+
+     .config-nav {
+         width: 100%;
+         border-right: none;
+         border-bottom: 1px solid var(--border-color);
+         display: flex;
+         gap: 10px;
+         padding: 10px;
+         overflow-x: auto;
+         background-color: var(--bg-color);
+     }
+
+     .config-tab {
+         margin-bottom: 0;
+         white-space: nowrap;
+         width: auto;
+         padding: 8px 12px;
+     }
+
+     .config-content {
+         padding: 15px;
+     }
+
+     .form-row {
+         grid-template-columns: 1fr;
+         gap: 0;
+     }
+     
+     .urgency-buttons {
+         flex-wrap: wrap;
+     }
+ }

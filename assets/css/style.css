@@ -1,6 +1,6 @@
-/* ==========================================
+/* ==========================================================================
    1. IMPORTAÇÕES EXTERNAS E DE MÓDULOS
-   ========================================== */
+   ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 @import url('darkmode.css');
@@ -9,9 +9,9 @@
 @import url('components.css');
 @import url('dashboard.css');
 
-/* ==========================================
+/* ==========================================================================
    2. CONFIGURAÇÕES BASE E VARIÁVEIS GLOBAIS
-   ========================================== */
+   ========================================================================== */
 :root {
     --green-main: #1b5e20;
     --green-hover: #2e7d32;
@@ -28,6 +28,17 @@
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --font: 'Poppins', sans-serif;
+
+    /* Menu Lateral (Sidebar) */
+    --sidebar-bg: var(--green-main);
+    --sidebar-hover: var(--green-hover);
+    --sidebar-text: #ffffff;
+    --sidebar-category: #a5d6a7;
+    --sidebar-logo-span: var(--green-light);
+    --sidebar-icon: var(--green-light);
+    --sidebar-active-border: var(--green-light);
+    --sidebar-border: var(--green-hover);
+    --sidebar-logout-hover: #ffcdd2;
 }
 
 * {
@@ -45,9 +56,9 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* ==========================================
+/* ==========================================================================
    3. CLASSES UTILITÁRIAS GLOBAIS
-   ========================================== */
+   ========================================================================== */
 .text-muted {
     color: var(--text-muted);
     font-size: 13px;
